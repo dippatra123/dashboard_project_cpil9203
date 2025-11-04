@@ -1,0 +1,428 @@
+/* Modern sidebar styles (polished & consistent) */
+
+/* Base */
+.sidebar.modern {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 250px;
+    display: flex;
+    flex-direction: column;
+    z-index: 2000;
+    /* higher stack so sidebar sits over content */
+    transition: width 0.28s cubic-bezier(.2, .9, .2, 1), transform 0.28s ease, box-shadow 0.28s ease;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: 4px 8px 30px rgba(12, 40, 80, 0.12);
+    border-right: 1px solid rgba(255, 255, 255, 0.04);
+    background: linear-gradient(180deg, rgba(13, 110, 253, 0.95), rgba(13, 202, 240, 0.95));
+    color: #fff;
+    padding: 12px 12px 18px 12px;
+    overflow: hidden;
+    /* keep children inside */
+}
+
+/* closed compact state */
+.sidebar.modern.closed {
+    width: 90px;
+}
+
+/* mobile overlay variant (initial off-screen) */
+.sidebar.modern.mobile {
+    transform: translateX(-4px);
+}
+
+.sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 1900;
+}
+
+/* Header */
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 6px;
+    margin-bottom: 8px;
+    position: relative;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-img {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    /* subtle contained highlight (not bright white) */
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+    box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.03), 0 6px 18px rgba(0, 0, 0, 0.12);
+    display: inline-block;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.brand-text {
+    line-height: 1;
+}
+
+.brand-title {
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.brand-sub {
+    font-size: 11px;
+    opacity: 0.95;
+    margin-top: 2px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* toggle button */
+.toggle-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border: none;
+    color: #fff;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    display: inline-grid;
+    place-items: center;
+    cursor: pointer;
+    transition: transform .12s ease, background .12s ease;
+    z-index: 2100;
+    /* above sidebar to remain clickable */
+}
+
+.toggle-btn:hover {
+    transform: scale(1.04);
+    background: rgba(255, 255, 255, 0.09);
+}
+
+/* nav */
+.sidebar-nav {
+    margin-top: 6px;
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+/* list / links */
+.sidebar-nav ul {
+    list-style: none;
+    padding: 6px 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.95);
+    padding: 10px 10px;
+    border-radius: 8px;
+    transition: background .16s ease, transform .08s ease;
+    position: relative;
+    font-weight: 600;
+}
+
+.sidebar-link .icon {
+    width: 34px;
+    height: 34px;
+    display: inline-grid;
+    place-items: center;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.96);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+    border-radius: 8px;
+    transition: transform .12s ease;
+}
+
+.sidebar-link .link-text {
+    flex: 1;
+    font-size: 14px;
+}
+
+/* small chevron on right for depth */
+.sidebar-link .chev {
+    opacity: 0.35;
+    margin-left: 6px;
+    transform: translateX(0);
+    transition: opacity .12s ease, transform .12s ease;
+}
+
+/* hover */
+.sidebar-link:hover {
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateY(-1px);
+}
+
+.sidebar-link:hover .icon {
+    transform: translateY(-2px);
+}
+
+.sidebar-link:hover .chev {
+    opacity: 0.6;
+    transform: translateX(4px);
+}
+
+/* active */
+.sidebar-link.active {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+
+}
+
+.sidebar-link.active .icon {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+    color: #fff;
+}
+
+/* collapsed behaviour - hide text, keep icon centered */
+.sidebar.modern.closed .sidebar-link {
+    justify-content: center;
+    padding: 10px 6px;
+}
+
+.sidebar.modern.closed .link-text {
+    display: none;
+}
+
+.sidebar.modern.closed .chev {
+    display: none;
+}
+
+/* tooltip for collapsed mode - native title is used */
+.sidebar.modern.closed .sidebar-link[title] {
+    position: relative;
+}
+
+/* footer */
+.sidebar-footer {
+    padding-top: 8px;
+    display: flex;
+    justify-content: center;
+}
+
+.btn-logout {
+    background: rgba(255, 255, 255, 0.06);
+    border: none;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .12s ease, transform .08s ease;
+}
+
+.btn-logout:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
+}
+
+/* scrollbar style */
+.sidebar-nav::-webkit-scrollbar {
+    width: 8px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 99px;
+}
+
+/* ---------- COLLAPSED (compact) header tweaks ---------- */
+/* center the small logo block when sidebar is closed */
+.sidebar.modern.closed .sidebar-header {
+    padding: 10px 6px;
+    justify-content: center;
+}
+
+/* hide brand text completely when collapsed and keep only the logo square */
+.sidebar.modern.closed .brand-text {
+    display: none;
+}
+
+/* reduce logo size when collapsed */
+.sidebar.modern.closed .logo-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+}
+
+/* ensure the toggle button stays visible and floats near top-right of closed bar */
+.sidebar.modern.closed .toggle-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    /* slightly outside so it remains clickable but not too far */
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    transition: all 0.25s ease;
+}
+
+.sidebar.modern.closed .toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.05);
+}
+
+/* ---------- ICON COLUMN CENTERING ---------- */
+/* center list items for compact mode */
+.sidebar.modern.closed .sidebar-nav ul {
+    gap: 10px;
+    align-items: center;
+}
+
+/* center icons inside the closed sidebar and slightly increase vertical spacing */
+.sidebar.modern.closed .sidebar-link {
+    justify-content: center;
+    padding: 12px 6px;
+    border-radius: 12px;
+}
+
+/* add more vertical padding between top of sidebar and first icon */
+.sidebar.modern.closed .sidebar-nav {
+    padding-top: 18px;
+}
+
+/* subtle active indicator when closed: small vertical bar on left of icon */
+.sidebar.modern.closed .sidebar-link.active::before {
+    content: "";
+    position: absolute;
+    left: 12px;
+    /* sits near the icon */
+    top: 50%;
+    transform: translateY(-50%);
+    height: 56%;
+    /* shorter than full link height */
+    width: 4px;
+    background: #ffc107;
+    /* accent color */
+    border-radius: 0px;
+    box-shadow: 0 1px 4px rgba(255, 193, 7, 0.18);
+}
+
+/* logo dot: subtle, contained */
+.sidebar .logo-img {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+    box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.02), 0 6px 18px rgba(0, 0, 0, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* keep toggle fully inside the sidebar when collapsed */
+.sidebar.modern.closed .toggle-btn {
+    position: absolute;
+    top: 10px;
+    right: 8px;
+    /* inside sidebar */
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+    border: none;
+    appearance: none;
+}
+
+/* remove default button outline/appearance and make SVG white */
+.sidebar .toggle-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.12);
+}
+
+.sidebar .toggle-btn svg {
+    color: #fff;
+}
+
+/* --- Option B: toggle at top center, logo moves below --- */
+.sidebar.modern.closed .sidebar-header {
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding-top: 10px;
+}
+
+/* center the toggle as first child */
+.sidebar.modern.closed .toggle-btn {
+    position: relative;
+    /* not absolute; placed by flow */
+    left: auto;
+    transform: none;
+    top: 0;
+    width: 38px;
+    height: 38px;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    margin-bottom: 6px;
+}
+
+/* place logo below the toggle */
+.sidebar.modern.closed .brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+/* make the brand-text hidden but keep a small logo-dot visible under the toggle */
+.sidebar.modern.closed .brand-text {
+    display: none;
+}
+
+.sidebar.modern.closed .logo-dot {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+}
+
+/* Responsive: mobile slide-in */
+@media (max-width: 900px) {
+    .sidebar.modern {
+        transform: translateX(-100%);
+        width: 280px;
+    }
+
+    .sidebar.modern.open.mobile {
+        transform: translateX(0);
+        box-shadow: 8px 18px 40px rgba(0, 0, 0, 0.5);
+        z-index: 2200;
+    }
+
+    .sidebar-overlay {
+        z-index: 2500;
+    }
+}
+
+/* small screens reduce text size */
+@media (max-width: 420px) {
+    .brand-title {
+        font-size: 12px;
+    }
+
+    .brand-sub {
+        font-size: 10px;
+    }
+
+    .sidebar-link .link-text {
+        font-size: 13px;
+    }
+}

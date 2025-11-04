@@ -1,0 +1,50 @@
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+
+.main-content {
+  margin-left: 250px;
+
+  padding: 20px;
+  flex: 1;
+  transition: margin-left 0.28s ease;
+}
+
+
+.sidebar.modern.closed~.main-content,
+.sidebar.modern.closed+.main-content {
+  margin-left: 74px;
+
+}
+
+
+.sidebar.closed~.main-content,
+.sidebar.closed+.main-content {
+  margin-left: 74px;
+}
+
+@media (max-width: 900px) {
+  .main-content {
+    margin-left: 0;
+
+  }
+
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  transition: transform 180ms ease;
+}
+
+
+.form-control:focus {
+  box-shadow: 0 0 0 0.15rem rgba(37, 56, 88, 0.12);
+  border-color: #253858;
+}
+
+
+.small {
+  font-size: 0.85rem;
+}
